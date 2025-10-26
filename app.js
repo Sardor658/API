@@ -1,0 +1,32 @@
+let list = document.querySelector(".categories")
+
+let url = "https://www.themealdb.com/api/json/v1/1"
+
+fetch(url + "/categories.php").then((response) => response.json()).then((data) => renderCategories(data.categories, list))
+.catch((err) => {
+    let erMessage = document.createElement("h2");
+    erMessage.innerHTML = "Xalolik bor";
+    erMessage.classList.add("error");
+    document.body.appendChild(erMessage);
+});
+
+function renderCategories(arr, parent) {
+    parent.innerHTML = "";
+
+    let filterArr = arr.filter((el) => {
+        return el.strCategory !== "Pork" 
+    })
+
+    filterArr.forEach((el) => {
+        parent.insertAdjacentHTML(
+            "beforeend",
+            `
+            <li class="category">
+            <img src="${el.strCategoryThumb}" alt="" class="categories__img">
+            <h2 class="categories__title">${el.strCategory}</h2>
+            <p class="categories__description">${el.strCategoryDescription.length <= 100? el.strCategoryDescription: el.strCategoryDescription.substring(0, 100) + "..."}</p>
+        </li>
+            `
+        )
+    });
+}
