@@ -21,11 +21,13 @@ function renderCategories(arr, parent) {
         parent.insertAdjacentHTML(
             "beforeend",
             `
+            <a href="./meals.html?c=${el.strCategory}">
             <li class="category">
             <img src="${el.strCategoryThumb}" alt="" class="categories__img">
             <h2 class="categories__title">${el.strCategory}</h2>
             <p class="categories__description">${el.strCategoryDescription.length <= 100? el.strCategoryDescription: el.strCategoryDescription.substring(0, 100) + "..."}</p>
         </li>
+            </a>
             `
         )
     });
